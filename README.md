@@ -1,45 +1,110 @@
-# CREDIT CARD FRAUD DETECTION
-![image](https://user-images.githubusercontent.com/116062465/231133305-0696d3b3-ce64-4c0e-b1df-afb357abc931.png)
+# 🕵️ Credit Card Fraud Detection
 
-# Overview  
-Credit card fraud is defined as a fraudulent transaction (payment) that is made using a credit or debit card by an unauthorized user.Credit cards are now the most preferred way for customers to transact either offline or online, due to the advancement in communication and electronic commerce systems.It is important that credit card companies are able to recognize fraudulent credit card transactions so that customers are not charged for items that they did not purchase.  
+![Python](https://img.shields.io/badge/Python-272D78?style=flat-square&logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-272D78?style=flat-square&logo=scikitlearn&logoColor=white)
+![SMOTE](https://img.shields.io/badge/SMOTE-3386C7?style=flat-square)
+![Imbalanced Data](https://img.shields.io/badge/Imbalanced_Classification-2EC4B6?style=flat-square)
 
-# Business understanding  
-Fraud associated with transactions has increased significantly and fraud detection has become a challenging task because of the constantly changing nature and patterns of the fraudulent transactions.This has sparked the proliferation and increase in the use of services such as e-commerce, tap and pay systems, online bills payment systems etc. As a consequence, fraudsters have also increased activities to attack transactions that are made using credit cards.It is therefore crucial to implement effective and efficient mechanisms that can detect credit card fraud to protect users from financial loss.  
+**1.3 million transactions, of which only 0.58% are fraud. A tuned Decision Tree catches 83% of fraud cases, and 80% of the transactions it flags are genuinely fraudulent.**
 
-## Main objective  
-Due to the increase in fraudulent activities it has become essential for financial institutions and businesses to develop advanced fraud detection techniques to counter the threat of fraudulent credit card transactions and identity theft and keep losses to a minimum  
+![Fraud detection](https://user-images.githubusercontent.com/116062465/231133305-0696d3b3-ce64-4c0e-b1df-afb357abc931.png)
 
-# Data understanding  
-The dataset used for this project was acquired from [Kaggle](https://www.kaggle.com/datasets/kartik2112/fraud-detection?select=fraudTest.csv) . This dataset contains financial transactions that have been simulated using a real-world financial transactions dataset and it has 23 columns and rows. The target variable(is fraud) which is a binary indicator shows that whether the transaction is fraudulent 1 or not 0.We performed an exploratory data analysis to the training data to understand which features were correlated to fraudulent activities and then attempted to create models with those features and test out their predicitve effectiveness.The dataset contained the folowing features.  
+---
 
-# Data Pre Processing  
-The columns were renamed to a proper and understandable way,checked for features that have high correlation with the target(Is Fraud) variable and the irrelevant columns dropped.Categorical columns were Label encoded and the numerical columns were scaled using MinMaxScaler() so that all features got to the same scale improving the model performance.Since we had less cases of fraud in our dataset we used **SMOTE** to balance the dataset sto increase the representation of the minority class in the training data.  
+## 📌 Business Problem
 
-# Modelling  
-In coming up with the best model, the following approach will be taken:
-- We ran different classification models i.e Logistic Regression,Random Forest, Decision Tree  and K Nearest Neighbors on the balanced training dataset.
-- Of the four classifiers,Random Forest and Decision Tree were the top best and were selected for  Hyperparameters tuning  ( taking into account prediction accuracy and recall).
+Card fraud costs banks and customers money and trust, and fraud patterns keep changing. The goal was to build a model that:
 
-# Evaluation  
-A randomforest classifier and Decision Tree were chosen as the two best models and compared against each other according to their performance on predicting new unseen data. in line with the business problem. The Decision Tree model was chosen as the model for deployment as it had an ROC of  98% and a recall of 90%.
+1. **Catches as much fraud as possible** (high recall), because a missed fraud is a direct loss.
+2. **Raises few false alarms** (high precision), because every false alert costs an investigation and annoys a genuine customer.
 
-# Conclusions
-- The number of fraud transactions are very few compared to legitimate transactions and it has to be balanced in order for a fair comparison to prevent the model from overfitting.
-- From the data females and males are almost equally susceptible (50%) to transaction fraud. 
-- Most fraudulent activities occur from 10pm,and this is when most people are asleep.
+Success target: recall of at least 85% with strong overall discrimination.
 
-# Recommendations  
-- For every transaction that is flagged as fraudulent, a human element can be added to verify whether the transaction was done by calling the customer. However, when precision is low, such tasks are a burden because the human element has to be increased.
-- For banks having a larger transaction value, if the recall is low, i.e., it is unable to detect transactions that are labelled as non-fraudulent. So losses will be considered if the missed transaction was a high-value fraudulent one.
-- For banks with smaller average transaction value,  high precision should be considered because  only relevant transactions should be labeled as fraudulent.
-- To save the banks from high-value fraudulent transactions, high recall should be a priority in order to detect actual fraudulent transactions.
+---
 
+## 📁 Data
 
-# Repository guide
-- The data set used can be found [here](https://www.kaggle.com/datasets/kartik2112/fraud-detection?select=fraudTest.csv)
-- The data report can be found [here]
-- The notebook can be found [here]
-- The Presentation Slides can be found [here]
+| Item | Detail |
+|:--|:--|
+| Source | [Credit Card Transactions Fraud Detection (Kaggle)](https://www.kaggle.com/datasets/kartik2112/fraud-detection), simulated from real transaction patterns |
+| Training set | 1,296,675 transactions (January 2019 to June 2020) |
+| Test set | 555,719 transactions (June to December 2020) |
+| Fraud cases (training) | 7,506 (0.58%) |
+| Fields | 23, including time, merchant, category, amount, cardholder location, age and job |
 
+No missing values or duplicates were found. The data files are not included in this repository because of their size.
 
+---
+
+## 🧠 Approach
+
+1. **Data cleaning:** checked completeness, duplicates and validity, and dropped identifier fields.
+2. **Feature engineering:** extracted transaction hour and cardholder age, label-encoded categories and scaled numeric fields with MinMaxScaler.
+3. **Exploratory analysis:** fraud by amount, hour, gender, age, state and spending category.
+4. **Class balancing:** applied **SMOTE** to the training data, so the model learned from equal numbers of fraud and legitimate cases (1,031,264 each).
+5. **Modelling:** trained Logistic Regression, Random Forest, Decision Tree and KNN, and tuned the two strongest.
+6. **Evaluation:** judged on fraud-class precision and recall, not accuracy, because predicting "no fraud" every time would already be 99% accurate.
+
+---
+
+## 📊 Key Findings
+
+### What fraud looks like
+
+| Pattern | Finding |
+|:--|:--|
+| Transaction size | Fraud averages **$531**, against **$68** for legitimate transactions |
+| Amount range | Fraud peaks around $300 and again at $800 to $1,000, and never exceeded $1,376 |
+| Time of day | Fraud concentrates late at night, from around 10pm |
+| Gender | No real difference (3,771 male and 3,735 female fraud cases) |
+| Location | New York, Texas and Pennsylvania show a higher share of fraud |
+
+### Model performance on the fraud class
+
+| Model | Precision | Recall | F1 |
+|:--|--:|--:|--:|
+| **Decision Tree (selected)** | **80%** | **83%** | **0.81** |
+| Random Forest | 7% | 80% | 0.14 |
+| Logistic Regression | 1% | 50% | 0.01 |
+| Baseline (always predict "not fraud") | 0% | 0% | 0.00 |
+
+The Decision Tree is the only model that both finds most fraud and keeps false alarms low. The Random Forest found 80% of fraud but flagged so many genuine transactions that only 7% of its alerts were real.
+
+---
+
+## 💡 Recommendations
+
+1. **Deploy real-time scoring with stricter checks at night,** when fraud is most common.
+2. **Add step-up verification for unusual amounts,** especially transactions between $300 and $1,400 that do not fit the cardholder's normal pattern.
+3. **Route flagged transactions to a quick customer confirmation** (SMS or call). With 80% precision, most alerts will be real, so the workload stays manageable.
+4. **Prioritise monitoring in high-risk states** such as New York, Texas and Pennsylvania.
+5. **Tune the threshold to business cost.** Banks with high-value transactions should push recall higher, and those with many small transactions should protect precision.
+
+---
+
+## ⚠️ Limitations & Next Steps
+
+- The data is simulated, so real-world fraud patterns may differ.
+- Recall of 83% is just below the 85% target. Next steps are threshold tuning, gradient boosting models and cost-sensitive learning.
+- Fraud tactics change over time, so the model would need regular retraining and drift monitoring.
+
+---
+
+## 📂 Repository Contents
+
+| File | Description |
+|:--|:--|
+| `Fraud Detection Notebook.ipynb` | Full analysis, EDA and modelling notebook |
+
+---
+
+## 🛠️ Tools
+
+- **Python (Pandas, NumPy, Matplotlib, Seaborn)**
+- **Scikit-learn** for modelling and evaluation
+- **imbalanced-learn (SMOTE)** for class balancing
+- **Jupyter Notebook**
+
+---
+
+<sub>Part of Patience Anono's analytics portfolio. See more at [padataanalytics.com](https://www.padataanalytics.com) and [github.com/PatienceAnono](https://github.com/PatienceAnono).</sub>
